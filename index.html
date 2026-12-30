@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <title>Workout & Habit Logger</title>
+</head>
+<body>
+  <main class="app">
+    <!-- 1. Header & Progress Bar -->
+    <header class="header">
+      <div class="header-top">
+        <h1 class="title">Workout &amp; Habit Logger</h1>
+        <span id="progress-text" class="badge" aria-live="polite">0 / 0 Done</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;">
+          <span id="progress-percent" class="progress-label">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Quick-Add Form Card -->
+    <section class="card" aria-label="Add workout or habit">
+      <form id="entry-form" class="entry-form" novalidate>
+        <div class="field">
+          <input
+            id="title-input"
+            name="title"
+            type="text"
+            placeholder="e.g. Pushups / Read 20p"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <input
+              id="minutes-input"
+              name="minutes"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Min: 20"
+            />
+          </div>
+
+          <div class="field">
+            <select id="category-select" name="category">
+              <option value="Workout">Workout</option>
+              <option value="Habit">Habit</option>
+              <option value="Screen Time">Screen Time</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">+ Add Entry</button>
+        <p id="form-error" class="error-text" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- 3. Filter Pills -->
+    <nav class="filters" aria-label="Filter entries">
+      <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+      <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+      <button type="button" class="filter-pill" data-filter="done">Done</button>
+    </nav>
+
+    <!-- 4. Item List Container (JS yahan cards render karega) -->
+    <section aria-label="Logged entries">
+      <ul id="entry-list" class="entry-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>
+        No entries yet. Add your first workout or habit above.
+      </p>
+    </section>
+  </main>
+    <script src="script.js"></script>
+  </body>
+</html>
